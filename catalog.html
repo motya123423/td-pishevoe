@@ -201,5 +201,24 @@
     });
   </script>
 
-</body>
+
+<script>
+  function nextImage(btn) {
+    const container = btn.parentElement;
+    const images = container.querySelectorAll('.gallery-img');
+    let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+    images[activeIndex].classList.remove('active');
+    activeIndex = (activeIndex + 1) % images.length;
+    images[activeIndex].classList.add('active');
+  }
+
+  function prevImage(btn) {
+    const container = btn.parentElement;
+    const images = container.querySelectorAll('.gallery-img');
+    let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+    images[activeIndex].classList.remove('active');
+    activeIndex = (activeIndex - 1 + images.length) % images.length;
+    images[activeIndex].classList.add('active');
+  }
+</script></body>
 </html>
