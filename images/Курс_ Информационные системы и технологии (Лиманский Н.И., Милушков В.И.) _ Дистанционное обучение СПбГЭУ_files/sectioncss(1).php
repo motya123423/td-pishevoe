@@ -1,0 +1,2 @@
+body.course-8370 li.section[data-id="122960"]  > .course-section-content {background-color: #140001;border-color: #54fb3d;}
+body.course-8370 li.section[data-id="122960"]  > .course-section-content > .section-item > .content > [data-for=sectioninfo] > .summarytext {color: #55fa00;}

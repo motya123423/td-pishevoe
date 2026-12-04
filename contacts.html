@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контакты - ТД «Пищевое оборудование»</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-img"></div>
+        <span class="logo-text">ТД «Пищевое оборудование»</span>
+      </a>
+      <nav class="main-nav">
+        <a href="catalog.html">Каталог</a>
+        <a href="contacts.html" class="active">Контакты</a>
+        <a href="about.html">О компании</a>
+      </nav>
+      <a href="tel:+79108797509" class="header-phone">+7 910 879-75-09</a>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <div class="container">
+      <h1 class="page-title">Контакты</h1>
+      
+      <div class="contacts-page-info">
+        <p><strong>Наш адрес:</strong> Россия, Нижегородская обл., г. Павлово</p>
+        <p><strong>Телефоны:</strong><br>
+          <a href="tel:+79108797509">+7 910 879-75-09</a><br>
+          <a href="tel:+79159326008">+7 915 932-60-08 (доп.)</a>
+        </p>
+        <p><strong>Email:</strong> <a href="mailto:ya.galia2@yandex.ru">ya.galia2@yandex.ru</a></p>
+        <p><strong>Режим работы:</strong> Пн-Сб с 8:00 до 20:00</p>
+      </div>
+
+      <section class="request-form-section">
+        <h2 class="request-form-title">Оставить заявку</h2>
+        <form class="request-form" action="https://formspree.io/f/xvkrpqlk" method="POST" novalidate>
+          <div class="form-group">
+            <label for="name">Ваше имя *</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Телефон *</label>
+            <input type="tel" id="phone" name="phone" required>
+          </div>
+          <div class="form-group">
+            <label for="email">Email *</label>
+            <input type="email" id="email" name="email" required placeholder="example@mail.ru">
+          </div>
+          <div class="form-group">
+            <label for="message">Сообщение</label>
+            <textarea id="message" name="message" rows="5"></textarea>
+          </div>
+          <input type="hidden" name="_subject" value="Новая заявка с сайта">
+          <div class="form-group checkbox-group-wrapper">
+            <div class="checkbox-inner">
+              <input type="checkbox" id="agree" name="agree">
+              <label for="agree">
+                Я согласен на обработку персональных данных и принимаю
+                <a href="privacy.html" target="_blank">политику конфиденциальности</a>
+              </label>
+            </div>
+            <div id="character-alert" class="character-popup" style="display: none;">
+              <img src="images/character.png" alt="Персонаж" class="popup-img">
+              <div class="popup-bubble">Пожалуйста, подтвердите согласие, чтобы я мог отправить заявку!</div>
+            </div>
+          </div>
+          <button type="submit" class="btn-catalog">Отправить заявку</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <p><strong>Контактный номер телефона:</strong></p>
+          <p><a href="tel:+79108797509">+7 910 879-75-09</a></p>
+          <p><a href="tel:+79159326008">+7 915 932-60-08 (доп.)</a></p>
+        </div>
+        <div class="footer-col">
+          <p><strong>Email:</strong> <a href="mailto:ya.galia2@yandex.ru">ya.galia2@yandex.ru</a></p>
+          <p><strong>Наш адрес:</strong> Россия, Нижегородская обл., г. Павлово</p>
+        </div>
+      </div>
+      <p class="footer-copy">© 2016–2026 ТД «Пищевое оборудование»</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      const form = document.querySelector('.request-form');
+      const checkbox = document.getElementById('agree');
+      const alertBox = document.getElementById('character-alert');
+
+      // Тексты ошибок для разных полей
+      const errorMessages = {
+        "name": "Эй, напиши, как тебя зовут",
+        "phone": "Без номера телефона я не смогу позвонить",
+        "email": "Куда мне отправить ответ? Напиши email"
+      };
+
+      form.addEventListener('submit', function(event) {
+        const requiredFields = form.querySelectorAll('[required]');
+        let firstInvalidField = null;
+
+        // Очищаем прошлые ошибки
+        form.querySelectorAll('.error-msg').forEach(el => el.remove());
+        form.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
+
+        for (let field of requiredFields) {
+          if (!field.value.trim() || (field.type === 'checkbox' && !field.checked)) {
+            firstInvalidField = field;
+            break;
+          }
+        }
+
+        if (firstInvalidField) {
+          event.preventDefault();
+
+          // Добавляем красную рамку (если это не чекбокс)
+          if (firstInvalidField.type !== 'checkbox') {
+            firstInvalidField.classList.add('input-error');
+
+            // Создаем и добавляем текст ошибки
+            const errorText = document.createElement('div');
+            errorText.className = 'error-msg';
+            errorText.textContent = errorMessages[firstInvalidField.name] || "Пожалуйста, заполни это поле!";
+            firstInvalidField.parentElement.appendChild(errorText);
+          }
+
+          // Плавно прокручиваем к полю
+          firstInvalidField.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          return;
+        }
+
+        // Логика повара (если галочка не нажата)
+        if (!checkbox.checked) {
+          event.preventDefault();
+          alertBox.style.display = 'flex';
+          alertBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          alertBox.style.display = 'none';
+        }
+      });
+
+      checkbox.addEventListener('change', function() {
+        if (checkbox.checked) {
+          alertBox.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
