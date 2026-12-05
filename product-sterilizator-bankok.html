@@ -5,6 +5,8 @@
   <link rel="icon" href="images/logo.png" type="image/png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Стерилизаторы банок - ТД «Пищевое оборудование»</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,6 +16,7 @@
         <div class="logo-img"></div>
         <span class="logo-text">ТД «Пищевое оборудование»</span>
       </a>
+      <button class="burger-menu" id="burger-btn">☰</button>
       <nav class="main-nav">
         <a href="catalog.html" class="active">Каталог</a>
         <a href="contacts.html">Контакты</a>
@@ -27,11 +30,11 @@
     <div class="container">
       <a href="catalog.html" class="back-link">← Назад в каталог</a>
       <div class="product-detail">
-        <div class="product-detail-img gallery-container">
-          <img src="images/sterilizator-bankok-1.jpg" alt="Стерилизатор банок 1" class="gallery-img active" onclick="openLightbox(this)">
-          <img src="images/sterilizator-bankok-2.jpg" alt="Стерилизатор банок 2" class="gallery-img" onclick="openLightbox(this)">
-          <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
-          <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
+        <div class="product-detail-img swiper-container swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="images/sterilizator-bankok-1.jpg" alt="Стерилизатор банок 1" onclick="openLightbox(this)"></div>
+            <div class="swiper-slide"><img src="images/sterilizator-bankok-2.jpg" alt="Стерилизатор банок 2" onclick="openLightbox(this)"></div>
+          </div>
         </div>
         <div class="product-detail-info">
           <h1 class="page-title">Стерилизаторы банок</h1>
@@ -110,8 +113,8 @@
   let lightboxIndex = 0;
 
   function openLightbox(img) {
-    const container = img.closest('.gallery-container');
-    lightboxImages = Array.from(container.querySelectorAll('.gallery-img'));
+    const container = img.closest('.swiper-container') || img.closest('.gallery-container');
+    lightboxImages = Array.from(container.querySelectorAll('.swiper-slide:not(.swiper-slide-duplicate) img, .gallery-img'));
     lightboxIndex = lightboxImages.indexOf(img);
     if (lightboxIndex < 0) lightboxIndex = 0;
     showLightboxImage();
@@ -123,8 +126,6 @@
     const current = lightboxImages[lightboxIndex];
     lbImg.src = current.src;
     lbImg.alt = current.alt;
-    lightboxImages.forEach(function (image) { image.classList.remove('active'); });
-    current.classList.add('active');
   }
 
   function closeLightbox(event) {
@@ -167,5 +168,30 @@
     }
   }
 </script>
+
+  <div class="sticky-product-bar">
+    <span class="price">от 215 000 руб.</span>
+    <a href="contacts.html" class="btn-buy">Купить</a>
+  </div>
+
+  <div class="mobile-bottom-bar">
+    <a href="tel:+79108797509" class="btn-call-mobile">📞 Позвонить</a>
+    <a href="https://wa.me/79108797509" target="_blank" class="btn-wa-mobile">💬 WhatsApp</a>
+  </div>
+
+  <script>
+    if (typeof Swiper !== 'undefined') {
+      document.querySelectorAll('.swiper-container').forEach(function (el) {
+        var slides = el.querySelectorAll('.swiper-slide').length;
+        new Swiper(el, { loop: slides > 1, spaceBetween: 0 });
+      });
+    }
+  </script>
+
+  <script>
+    const burgerBtn = document.getElementById('burger-btn');
+    const mainNav = document.querySelector('.main-nav');
+    if (burgerBtn) { burgerBtn.addEventListener('click', () => { mainNav.classList.toggle('active'); }); }
+  </script>
 </body>
 </html>

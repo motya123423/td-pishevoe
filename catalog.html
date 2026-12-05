@@ -5,6 +5,8 @@
   <link rel="icon" href="images/logo.png" type="image/png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Каталог - ТД «Пищевое оборудование»</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,6 +17,7 @@
         <div class="logo-img"></div>
         <span class="logo-text">ТД «Пищевое оборудование»</span>
       </a>
+      <button class="burger-menu" id="burger-btn">☰</button>
       <nav class="main-nav">
         <a href="catalog.html" class="active">Каталог</a>
         <a href="contacts.html">Контакты</a>
@@ -36,11 +39,11 @@
         
         <!-- Карточка 1 -->
         <a href="product-avtoklav.html" class="product-card">
-          <div class="product-card-img gallery-container">
-            <img src="images/avtoklav-1.jpg" alt="Автоклав 1" class="gallery-img active">
-            <img src="images/avtoklav-2.jpg" alt="Автоклав 2" class="gallery-img">
-            <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
-            <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
+          <div class="product-card-img swiper-container swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img src="images/avtoklav-1.jpg" alt="Автоклав 1"></div>
+              <div class="swiper-slide"><img src="images/avtoklav-2.jpg" alt="Автоклав 2"></div>
+            </div>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Автоклавы марки АТС</h3>
@@ -51,8 +54,10 @@
 
         <!-- Карточка 2 -->
         <a href="product-farshemeshalka.html" class="product-card">
-          <div class="product-card-img gallery-container">
-            <img src="images/farshemeshalka-1.jpg" alt="Фаршемешалка" class="gallery-img active">
+          <div class="product-card-img swiper-container swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img src="images/farshemeshalka-1.jpg" alt="Фаршемешалка"></div>
+            </div>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Фаршемешалки марки ФШЛ</h3>
@@ -63,11 +68,11 @@
 
         <!-- Карточка 3 -->
         <a href="product-kamera.html" class="product-card">
-          <div class="product-card-img gallery-container">
-            <img src="images/kamera-1.jpg" alt="Камера 1" class="gallery-img active">
-            <img src="images/kamera-2.jpg" alt="Камера 2" class="gallery-img">
-            <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
-            <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
+          <div class="product-card-img swiper-container swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img src="images/kamera-1.jpg" alt="Камера 1"></div>
+              <div class="swiper-slide"><img src="images/kamera-2.jpg" alt="Камера 2"></div>
+            </div>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Термодымовые камеры АФВ</h3>
@@ -78,11 +83,11 @@
 
         <!-- Карточка 4 -->
         <a href="product-sterilizator-bankok.html" class="product-card">
-          <div class="product-card-img gallery-container">
-            <img src="images/sterilizator-bankok-1.jpg" alt="Стерилизатор банок 1" class="gallery-img active">
-            <img src="images/sterilizator-bankok-2.jpg" alt="Стерилизатор банок 2" class="gallery-img">
-            <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
-            <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
+          <div class="product-card-img swiper-container swiper">
+            <div class="swiper-wrapper">
+              <div class="swiper-slide"><img src="images/sterilizator-bankok-1.jpg" alt="Стерилизатор банок 1"></div>
+              <div class="swiper-slide"><img src="images/sterilizator-bankok-2.jpg" alt="Стерилизатор банок 2"></div>
+            </div>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Стерилизаторы банок</h3>
@@ -220,27 +225,24 @@
   </script>
 
 
-<script>
-  function nextImage(btn, event) {
-    event.stopPropagation();
-    event.preventDefault();
-    const container = btn.parentElement;
-    const images = container.querySelectorAll('.gallery-img');
-    let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
-    images[activeIndex].classList.remove('active');
-    activeIndex = (activeIndex + 1) % images.length;
-    images[activeIndex].classList.add('active');
-  }
+  <div class="mobile-bottom-bar">
+    <a href="tel:+79108797509" class="btn-call-mobile">📞 Позвонить</a>
+    <a href="https://wa.me/79108797509" target="_blank" class="btn-wa-mobile">💬 WhatsApp</a>
+  </div>
 
-  function prevImage(btn, event) {
-    event.stopPropagation();
-    event.preventDefault();
-    const container = btn.parentElement;
-    const images = container.querySelectorAll('.gallery-img');
-    let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
-    images[activeIndex].classList.remove('active');
-    activeIndex = (activeIndex - 1 + images.length) % images.length;
-    images[activeIndex].classList.add('active');
-  }
-</script></body>
+  <script>
+    if (typeof Swiper !== 'undefined') {
+      document.querySelectorAll('.swiper-container').forEach(function (el) {
+        var slides = el.querySelectorAll('.swiper-slide').length;
+        new Swiper(el, { loop: slides > 1, spaceBetween: 0 });
+      });
+    }
+  </script>
+
+  <script>
+    const burgerBtn = document.getElementById('burger-btn');
+    const mainNav = document.querySelector('.main-nav');
+    if (burgerBtn) { burgerBtn.addEventListener('click', () => { mainNav.classList.toggle('active'); }); }
+  </script>
+</body>
 </html>

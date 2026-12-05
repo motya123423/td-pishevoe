@@ -1281,7 +1281,7 @@ a { color: inherit; text-decoration: none; }
   display: none;
   align-items: center;
   justify-content: center;
-  z-index: 3000;
+  z-index: 10000;
 }
 
 .lightbox-overlay.active {
@@ -1432,4 +1432,124 @@ a { color: inherit; text-decoration: none; }
   font-size: 14px;
   margin-right: 8px;
   background: #ffffff;
+}
+
+/* ===== МОБИЛЬНЫЕ ФИШКИ ===== */
+/* Задача 1: нижняя панель */
+.mobile-bottom-bar { display: none; }
+
+/* Задача 2: бургер-меню */
+.burger-menu {
+  display: none;
+  font-size: 30px;
+  color: white;
+  cursor: pointer;
+  background: none;
+  border: none;
+}
+
+/* Задача 3: свайп-галерея */
+.swiper-container { width: 100%; height: 100%; overflow: hidden; }
+.swiper-container .swiper-wrapper,
+.swiper-container .swiper-slide { height: 100%; }
+.swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
+/* Карточка/детальная картинка используют flex — для Swiper нужен block */
+.swiper-container.product-card-img,
+.swiper-container.product-detail-img { display: block; }
+/* Сохраняем штатную высоту картинок (не 100% от родителя) */
+.swiper-container.product-card-img { height: auto; }
+.swiper-container.product-detail-img { height: 400px; }
+
+/* Задача 4: липкая панель с ценой */
+.sticky-product-bar { display: none; }
+
+@media (max-width: 768px) {
+  /* Задача 1: нижняя панель на мобильных */
+  .mobile-bottom-bar {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 9999;
+    height: 60px;
+  }
+  .mobile-bottom-bar a {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 16px;
+    gap: 8px;
+  }
+  .btn-call-mobile { background: #1a5f3a; color: #ffffff; }
+  .btn-wa-mobile { background: #25D366; color: #ffffff; }
+  body { padding-bottom: 70px !important; }
+  /* На страницах товаров снизу ещё и липкая панель с ценой */
+  body:has(.sticky-product-bar) { padding-bottom: 130px !important; }
+
+  /* Задача 2: выдвижное меню */
+  .burger-menu { display: block; position: absolute; right: 15px; top: 15px; }
+  .main-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #2d5446;
+    flex-direction: column;
+    padding: 20px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  }
+  .main-nav.active { display: flex; }
+  .main-nav a { padding: 15px !important; border-bottom: 1px solid #3a6b5a; }
+
+  /* Задача 3: скрыть стрелки свайп-галереи */
+  .gallery-prev, .gallery-next { display: none !important; }
+
+  /* Задача 4: липкая панель с ценой */
+  .sticky-product-bar {
+    display: flex;
+    position: fixed;
+    bottom: 60px;
+    left: 0;
+    width: 100%;
+    background: #ffffff;
+    padding: 10px 15px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 9998;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sticky-product-bar .price { font-weight: 700; color: #1a5f3a; font-size: 16px; }
+  .sticky-product-bar .btn-buy {
+    background: #1a5f3a;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  /* Задача 5: блок преимуществ — 2 в ряд */
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+  }
+  .feature-card {
+    padding: 15px 10px !important;
+  }
+  .feature-card h3 {
+    font-size: 15px !important;
+    margin-bottom: 5px !important;
+  }
+  .feature-card p {
+    font-size: 13px !important;
+    line-height: 1.4 !important;
+  }
 }
