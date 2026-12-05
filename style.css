@@ -1127,6 +1127,10 @@ a { color: inherit; text-decoration: none; }
   background: #ffffff;
 }
 
+#open-reviews-btn {
+  margin-top: 35px;
+}
+
 .reviews-title {
   text-align: center;
   font-size: 32px;
