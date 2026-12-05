@@ -1062,24 +1062,6 @@ a { color: inherit; text-decoration: none; }
   animation: fadeIn 0.3s ease;
 }
 
-/* РљРЅРѕРїРєР° Р±С‹СЃС‚СЂРѕРіРѕ Р·Р°РєР°Р·Р° */
-.btn-fast-order {
-  margin-top: 15px;
-  padding: 10px 15px;
-  background: #2d5446;
-  color: #ffffff;
-  border: none;
-  border-radius: 5px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background 0.3s;
-  width: 100%;
-}
-
-.btn-fast-order:hover {
-  background: #1a5f3a;
-}
-
 /* РЎС‚РёР»Рё РґР»СЏ РїРѕРїР°РїР° */
 .modal-overlay {
   position: fixed;

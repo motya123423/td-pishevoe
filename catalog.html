@@ -48,7 +48,6 @@
           <div class="product-card-body">
             <h3 class="product-card-title">Автоклавы марки АТС</h3>
             <p class="product-card-price">от 520 000 руб.</p>
-            <button class="btn-fast-order" data-product="Автоклавы марки АТС">Купить в 1 клик</button>
           </div>
         </a>
 
@@ -62,7 +61,6 @@
           <div class="product-card-body">
             <h3 class="product-card-title">Фаршемешалки марки ФШЛ</h3>
             <p class="product-card-price">от 570 000 руб.</p>
-            <button class="btn-fast-order" data-product="Фаршемешалки марки ФШЛ">Купить в 1 клик</button>
           </div>
         </a>
 
@@ -77,7 +75,6 @@
           <div class="product-card-body">
             <h3 class="product-card-title">Термодымовые камеры АФВ</h3>
             <p class="product-card-price">от 460 000 руб.</p>
-            <button class="btn-fast-order" data-product="Термодымовые камеры АФВ">Купить в 1 клик</button>
           </div>
         </a>
 
@@ -92,7 +89,6 @@
           <div class="product-card-body">
             <h3 class="product-card-title">Стерилизаторы банок</h3>
             <p class="product-card-price">от 215 000 руб.</p>
-            <button class="btn-fast-order" data-product="Стерилизаторы банок">Купить в 1 клик</button>
           </div>
         </a>
 
@@ -104,7 +100,6 @@
           <div class="product-card-body">
             <h3 class="product-card-title">Стерилизаторы крышек</h3>
             <p class="product-card-price">91 000 руб.</p>
-            <button class="btn-fast-order" data-product="Стерилизаторы крышек">Купить в 1 клик</button>
           </div>
         </a>
 
@@ -132,98 +127,6 @@
       <p class="footer-copy">© 2016–2026 ТД «Пищевое оборудование»</p>
     </div>
   </footer>
-
-  <!-- Попап для быстрого заказа -->
-  <div id="fast-order-modal" class="modal-overlay" style="display: none;">
-    <div class="modal-content">
-      <span class="modal-close" id="close-modal">&times;</span>
-      <h3>Быстрый заказ</h3>
-      <p>Товар: <strong id="modal-product-name"></strong></p>
-      <form action="https://formspree.io/f/xvkrpqlk" method="POST" class="modal-form" novalidate>
-        <input type="hidden" name="product" id="modal-product-input">
-        <div class="form-group">
-          <label for="fast-name">Ваше имя *</label>
-          <input type="text" id="fast-name" name="name" required placeholder="Иван">
-        </div>
-        <div class="form-group">
-          <label for="fast-phone">Телефон *</label>
-          <input type="tel" id="fast-phone" name="phone" required placeholder="+7...">
-        </div>
-        <button type="submit" class="btn-catalog" style="width: 100%;">Отправить</button>
-      </form>
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener("DOMContentLoaded", function() {
-      const modal = document.getElementById('fast-order-modal');
-      const closeBtn = document.getElementById('close-modal');
-      const productNameDisplay = document.getElementById('modal-product-name');
-      const productInput = document.getElementById('modal-product-input');
-
-      // Открытие окна при клике на кнопку
-      document.querySelectorAll('.btn-fast-order').forEach(button => {
-        button.addEventListener('click', function(e) {
-          e.preventDefault(); // Чтобы не срабатывала ссылка карточки
-          const productName = this.getAttribute('data-product');
-          productNameDisplay.textContent = productName;
-          productInput.value = productName;
-          modal.style.display = 'flex';
-        });
-      });
-
-      // Закрытие окна
-      closeBtn.addEventListener('click', function() {
-        modal.style.display = 'none';
-      });
-
-      // Закрытие при клике вне окна
-      window.addEventListener('click', function(e) {
-        if (e.target === modal) {
-          modal.style.display = 'none';
-        }
-      });
-
-      // Валидация формы быстрого заказа
-      const fastForm = document.querySelector('.modal-form');
-
-      // Тексты ошибок для полей
-      const fastErrorMessages = {
-        "name": "Пожалуйста, укажи свое имя",
-        "phone": "Пожалуйста, укажи номер телефона"
-      };
-
-      fastForm.addEventListener('submit', function(event) {
-        const requiredFields = fastForm.querySelectorAll('[required]');
-        let firstInvalidField = null;
-
-        // Очищаем прошлые ошибки
-        fastForm.querySelectorAll('.error-msg').forEach(el => el.remove());
-        fastForm.querySelectorAll('.input-error').forEach(el => el.classList.remove('input-error'));
-
-        for (let field of requiredFields) {
-          if (!field.value.trim()) {
-            firstInvalidField = field;
-            break;
-          }
-        }
-
-        if (firstInvalidField) {
-          event.preventDefault(); // Останавливаем отправку
-
-          firstInvalidField.classList.add('input-error');
-
-          const errorText = document.createElement('div');
-          errorText.className = 'error-msg';
-          errorText.textContent = fastErrorMessages[firstInvalidField.name] || "Пожалуйста, заполни это поле";
-          firstInvalidField.parentElement.appendChild(errorText);
-
-          firstInvalidField.focus();
-        }
-      });
-    });
-  </script>
-
 
   <div class="mobile-bottom-bar">
     <a href="tel:+79108797509" class="btn-call-mobile">📞 Позвонить</a>
