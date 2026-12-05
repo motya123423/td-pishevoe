@@ -1455,6 +1455,23 @@ a { color: inherit; text-decoration: none; }
 .swiper-container.product-card-img { width: 100%; height: auto; }
 .swiper-container.product-detail-img { width: 450px; height: 400px; }
 
+/* Слайдер отзывов: высота по содержимому */
+.reviews-swiper .swiper-wrapper,
+.reviews-swiper .swiper-slide { height: auto; }
+
+/* Точки-индикаторы галерей */
+.swiper-pagination { display: none; }
+.swiper-pagination-bullet {
+  width: 6px;
+  height: 6px;
+  background: #cbd5e1;
+  opacity: 1;
+  margin: 0 3px !important;
+  border-radius: 50%;
+  display: inline-block;
+}
+.swiper-pagination-bullet-active { background: #2e7d32; }
+
 /* Задача 4: липкая панель с ценой */
 .sticky-product-bar { display: none; }
 
@@ -1523,6 +1540,17 @@ a { color: inherit; text-decoration: none; }
 
   /* Задача 3: скрыть стрелки свайп-галереи */
   .gallery-prev, .gallery-next { display: none !important; }
+
+  /* Точки-индикаторы галерей на мобильных */
+  .swiper-pagination {
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: 6px;
+    width: 100%;
+    text-align: center;
+    z-index: 5;
+  }
 
   /* Задача 4: липкая панель с ценой */
   .sticky-product-bar {

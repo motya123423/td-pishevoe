@@ -6,6 +6,8 @@
   <link rel="icon" href="images/logo.png" type="image/png">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ТД «Пищевое оборудование»</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -87,11 +89,29 @@
 
   <section class="reviews-section" style="padding: 40px 0;">
     <div class="container">
-      <div class="review-single">
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">«Заказывали автоклав для нашего цеха. Сделали быстро, качество сборки на высоте. Отдельное спасибо за консультацию по настройке».</p>
-          <div class="review-author"><strong>Алексей Смирнов</strong><span>Директор мясокомбината, г. Владимир</span></div>
+      <div class="reviews-swiper swiper-container swiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="review-card">
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">«Заказывали автоклав для нашего цеха. Сделали быстро, качество сборки на высоте. Отдельное спасибо за консультацию по настройке».</p>
+              <div class="review-author"><strong>Алексей Смирнов</strong><span>Директор мясокомбината, г. Владимир</span></div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="review-card">
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">«Брали фаршемешалку. Оборудование работает без нареканий уже второй год. Понравилось, что производитель всегда на связи».</p>
+              <div class="review-author"><strong>Ирина Ковалева</strong><span>Главный технолог, г. Нижний Новгород</span></div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="review-card">
+              <div class="review-stars">★★★★★</div>
+              <p class="review-text">«Долго выбирали термодымовую камеру. Остановились на этом производителе и не пожалели. Доставили в срок, помогли с установкой».</p>
+              <div class="review-author"><strong>Дмитрий Волков</strong><span>Владелец фермерского хозяйства, г. Павлово</span></div>
+            </div>
+          </div>
         </div>
       </div>
       <button id="open-reviews-btn" class="btn-catalog">Отзывы</button>
@@ -150,6 +170,29 @@
       reviewsBtn.addEventListener('click', () => reviewsModal.style.display = 'flex');
       closeReviews.addEventListener('click', () => reviewsModal.style.display = 'none');
       window.addEventListener('click', (e) => { if(e.target === reviewsModal) reviewsModal.style.display = 'none'; });
+    }
+  </script>
+
+  <script>
+    if (typeof Swiper !== 'undefined') {
+      var reviewsEl = document.querySelector('.reviews-swiper');
+      if (reviewsEl) {
+        var reviewsSwiper = new Swiper(reviewsEl, { loop: true, spaceBetween: 20 });
+        var rPrev = document.createElement('button');
+        rPrev.type = 'button';
+        rPrev.className = 'gallery-prev';
+        rPrev.setAttribute('aria-label', 'Предыдущий отзыв');
+        rPrev.innerHTML = '&#10094;';
+        var rNext = document.createElement('button');
+        rNext.type = 'button';
+        rNext.className = 'gallery-next';
+        rNext.setAttribute('aria-label', 'Следующий отзыв');
+        rNext.innerHTML = '&#10095;';
+        rPrev.addEventListener('click', function (e) { e.preventDefault(); reviewsSwiper.slidePrev(); });
+        rNext.addEventListener('click', function (e) { e.preventDefault(); reviewsSwiper.slideNext(); });
+        reviewsEl.appendChild(rPrev);
+        reviewsEl.appendChild(rNext);
+      }
     }
   </script>
 

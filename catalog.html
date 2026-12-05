@@ -45,6 +45,7 @@
               <div class="swiper-slide"><img src="images/avtoklav-1.jpg" alt="Автоклав 1"></div>
               <div class="swiper-slide"><img src="images/avtoklav-2.jpg" alt="Автоклав 2"></div>
             </div>
+            <div class="swiper-pagination"></div>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Автоклавы марки АТС</h3>
@@ -58,6 +59,7 @@
             <div class="swiper-wrapper">
               <div class="swiper-slide"><img src="images/farshemeshalka-1.jpg" alt="Фаршемешалка"></div>
             </div>
+            <div class="swiper-pagination"></div>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Фаршемешалки марки ФШЛ</h3>
@@ -72,6 +74,7 @@
               <div class="swiper-slide"><img src="images/kamera-1.jpg" alt="Камера 1"></div>
               <div class="swiper-slide"><img src="images/kamera-2.jpg" alt="Камера 2"></div>
             </div>
+            <div class="swiper-pagination"></div>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Термодымовые камеры АФВ</h3>
@@ -86,6 +89,7 @@
               <div class="swiper-slide"><img src="images/sterilizator-bankok-1.jpg" alt="Стерилизатор банок 1"></div>
               <div class="swiper-slide"><img src="images/sterilizator-bankok-2.jpg" alt="Стерилизатор банок 2"></div>
             </div>
+            <div class="swiper-pagination"></div>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Стерилизаторы банок</h3>
@@ -142,7 +146,16 @@
     if (typeof Swiper !== 'undefined') {
       document.querySelectorAll('.swiper-container').forEach(function (el) {
         var slides = el.querySelectorAll('.swiper-slide').length;
-        var swiper = new Swiper(el, { loop: slides > 1, spaceBetween: 0 });
+        var paginationEl = el.querySelector('.swiper-pagination');
+        var swiperOptions = { loop: slides > 1, spaceBetween: 0 };
+        if (paginationEl) {
+          swiperOptions.pagination = { el: paginationEl, clickable: true };
+        }
+        var swiper = new Swiper(el, swiperOptions);
+        if (paginationEl) {
+          if (slides <= 1) { paginationEl.style.display = 'none'; }
+          paginationEl.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); });
+        }
         if (slides > 1) {
           var prev = document.createElement('button');
           prev.type = 'button';
