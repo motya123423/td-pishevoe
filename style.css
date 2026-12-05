@@ -471,9 +471,15 @@ a { color: inherit; text-decoration: none; }
     grid-template-columns: repeat(2, 1fr);
   }
   
+  .about-container {
+    flex-direction: column;
+    gap: 30px;
+  }
   .about-image {
     width: 100%;
+    max-width: 600px;
     height: auto;
+    margin: 0 auto;
     aspect-ratio: 1 / 1;
   }
 }
@@ -1430,17 +1436,17 @@ a { color: inherit; text-decoration: none; }
   border: none;
 }
 
-/* Задача 3: свайп-галерея */
-.swiper-container { width: 100%; height: 100%; overflow: hidden; }
+/* Задача 3: свайп-галерея (галереи используются на всех экранах) */
+.swiper-container { overflow: hidden; }
 .swiper-container .swiper-wrapper,
 .swiper-container .swiper-slide { height: 100%; }
 .swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
 /* Карточка/детальная картинка используют flex — для Swiper нужен block */
 .swiper-container.product-card-img,
 .swiper-container.product-detail-img { display: block; }
-/* Сохраняем штатную высоту картинок (не 100% от родителя) */
-.swiper-container.product-card-img { height: auto; }
-.swiper-container.product-detail-img { height: 400px; }
+/* Размеры задаём каждому контейнеру отдельно, чтобы не ломать ПК-верстку */
+.swiper-container.product-card-img { width: 100%; height: auto; }
+.swiper-container.product-detail-img { width: 450px; height: 400px; }
 
 /* Задача 4: липкая панель с ценой */
 .sticky-product-bar { display: none; }
