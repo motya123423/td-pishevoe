@@ -32,6 +32,7 @@
       <a href="catalog.html" class="back-link">← Назад в каталог</a>
       <div class="product-detail">
         <div class="product-detail-img swiper-container swiper">
+          <div class="swiper-pagination"></div>
           <div class="swiper-wrapper">
             <div class="swiper-slide"><img src="images/kamera-1.jpg" alt="Камера 1" onclick="openLightbox(this)"></div>
             <div class="swiper-slide"><img src="images/kamera-2.jpg" alt="Камера 2" onclick="openLightbox(this)"></div>
@@ -192,7 +193,14 @@
     if (typeof Swiper !== 'undefined') {
       document.querySelectorAll('.swiper-container').forEach(function (el) {
         var slides = el.querySelectorAll('.swiper-slide').length;
-        var swiper = new Swiper(el, { loop: slides > 1, spaceBetween: 0 });
+        var paginationEl = el.querySelector('.swiper-pagination');
+        var swiperOptions = { loop: slides > 1, spaceBetween: 0 };
+        if (paginationEl) { swiperOptions.pagination = { el: paginationEl, clickable: true }; }
+        var swiper = new Swiper(el, swiperOptions);
+        if (paginationEl) {
+          if (slides <= 1) { paginationEl.style.display = 'none'; }
+          paginationEl.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); });
+        }
         if (slides > 1) {
           var prev = document.createElement('button');
           prev.type = 'button';

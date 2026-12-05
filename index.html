@@ -90,6 +90,7 @@
   <section class="reviews-section" style="padding: 40px 0;">
     <div class="container">
       <div class="reviews-swiper swiper-container swiper">
+        <div class="swiper-pagination"></div>
         <div class="swiper-wrapper">
           <div class="swiper-slide">
             <div class="review-card">
@@ -177,7 +178,10 @@
     if (typeof Swiper !== 'undefined') {
       var reviewsEl = document.querySelector('.reviews-swiper');
       if (reviewsEl) {
-        var reviewsSwiper = new Swiper(reviewsEl, { loop: true, spaceBetween: 20 });
+        var reviewsPagination = reviewsEl.querySelector('.swiper-pagination');
+        var reviewsOptions = { loop: true, spaceBetween: 20 };
+        if (reviewsPagination) { reviewsOptions.pagination = { el: reviewsPagination, clickable: true }; }
+        var reviewsSwiper = new Swiper(reviewsEl, reviewsOptions);
         var rPrev = document.createElement('button');
         rPrev.type = 'button';
         rPrev.className = 'gallery-prev';
