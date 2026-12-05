@@ -32,8 +32,11 @@
         
         <!-- Карточка 1 -->
         <a href="product-avtoklav.html" class="product-card">
-          <div class="product-card-img">
-            <span>Фото</span>
+          <div class="product-card-img gallery-container">
+            <img src="images/avtoklav-1.jpg" alt="Автоклав 1" class="gallery-img active">
+            <img src="images/avtoklav-2.jpg" alt="Автоклав 2" class="gallery-img">
+            <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
+            <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Автоклавы марки АТС</h3>
@@ -44,8 +47,11 @@
 
         <!-- Карточка 2 -->
         <a href="product-farshemeshalka.html" class="product-card">
-          <div class="product-card-img">
-            <span>Фото</span>
+          <div class="product-card-img gallery-container">
+            <img src="images/farshemeshalka-1.jpg" alt="Фаршемешалка 1" class="gallery-img active">
+            <img src="images/farshemeshalka-2.jpg" alt="Фаршемешалка 2" class="gallery-img">
+            <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
+            <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Фаршемешалки марки ФШЛ</h3>
@@ -56,8 +62,11 @@
 
         <!-- Карточка 3 -->
         <a href="product-kamera.html" class="product-card">
-          <div class="product-card-img">
-            <span>Фото</span>
+          <div class="product-card-img gallery-container">
+            <img src="images/kamera-1.jpg" alt="Камера 1" class="gallery-img active">
+            <img src="images/kamera-2.jpg" alt="Камера 2" class="gallery-img">
+            <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
+            <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Термодымовые камеры АФВ</h3>
@@ -69,10 +78,10 @@
         <!-- Карточка 4 -->
         <a href="product-sterilizator-bankok.html" class="product-card">
           <div class="product-card-img gallery-container">
-            <img src="images/sterilizator-bankok.jpg" alt="Стерилизатор банок 1" class="gallery-img active">
+            <img src="images/sterilizator-bankok-1.jpg" alt="Стерилизатор банок 1" class="gallery-img active">
             <img src="images/sterilizator-bankok-2.jpg" alt="Стерилизатор банок 2" class="gallery-img">
-            <button class="gallery-prev" onclick="prevImage(this)">&#10094;</button>
-            <button class="gallery-next" onclick="nextImage(this)">&#10095;</button>
+            <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
+            <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Стерилизаторы банок</h3>
@@ -83,8 +92,11 @@
 
         <!-- Карточка 5 -->
         <a href="product-sterilizator-kryshek.html" class="product-card">
-          <div class="product-card-img">
-            <span>Фото</span>
+          <div class="product-card-img gallery-container">
+            <img src="images/sterilizator-kryshek-1.jpg" alt="Стерилизатор крышек 1" class="gallery-img active">
+            <img src="images/sterilizator-kryshek-2.jpg" alt="Стерилизатор крышек 2" class="gallery-img">
+            <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
+            <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
           </div>
           <div class="product-card-body">
             <h3 class="product-card-title">Стерилизаторы крышек</h3>
@@ -109,6 +121,10 @@
           <p><strong>Email:</strong> <a href="mailto:ya.galia2@yandex.ru">ya.galia2@yandex.ru</a></p>
           <p><strong>Наш адрес:</strong> Россия, Нижегородская обл., г. Павлово</p>
         </div>
+      </div>
+      <div class="footer-requisites">
+        <p><strong>ООО «Пищевое оборудование»</strong></p>
+        <p>ИНН: 0000000000 | КПП: 000000000</p>
       </div>
       <p class="footer-copy">© 2016–2026 ТД «Пищевое оборудование»</p>
     </div>
@@ -207,7 +223,9 @@
 
 
 <script>
-  function nextImage(btn) {
+  function nextImage(btn, event) {
+    event.stopPropagation();
+    event.preventDefault();
     const container = btn.parentElement;
     const images = container.querySelectorAll('.gallery-img');
     let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
@@ -216,7 +234,9 @@
     images[activeIndex].classList.add('active');
   }
 
-  function prevImage(btn) {
+  function prevImage(btn, event) {
+    event.stopPropagation();
+    event.preventDefault();
     const container = btn.parentElement;
     const images = container.querySelectorAll('.gallery-img');
     let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));

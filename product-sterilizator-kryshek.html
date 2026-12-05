@@ -27,8 +27,11 @@
     <div class="container">
       <a href="catalog.html" class="back-link">← Назад в каталог</a>
       <div class="product-detail">
-        <div class="product-detail-img">
-          <span>Фото товара</span>
+        <div class="product-detail-img gallery-container">
+          <img src="images/sterilizator-kryshek-1.jpg" alt="Стерилизатор крышек 1" class="gallery-img active">
+          <img src="images/sterilizator-kryshek-2.jpg" alt="Стерилизатор крышек 2" class="gallery-img">
+          <button class="gallery-prev" onclick="prevImage(this, event)">&#10094;</button>
+          <button class="gallery-next" onclick="nextImage(this, event)">&#10095;</button>
         </div>
         <div class="product-detail-info">
           <h1 class="page-title">Стерилизаторы крышек</h1>
@@ -57,8 +60,36 @@
           <p><strong>Наш адрес:</strong> Россия, Нижегородская обл., г. Павлово</p>
         </div>
       </div>
+      <div class="footer-requisites">
+        <p><strong>ООО «Пищевое оборудование»</strong></p>
+        <p>ИНН: 0000000000 | КПП: 000000000</p>
+      </div>
       <p class="footer-copy">© 2016–2026 ТД «Пищевое оборудование»</p>
     </div>
   </footer>
+
+<script>
+  function nextImage(btn, event) {
+    event.stopPropagation();
+    event.preventDefault();
+    const container = btn.parentElement;
+    const images = container.querySelectorAll('.gallery-img');
+    let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+    images[activeIndex].classList.remove('active');
+    activeIndex = (activeIndex + 1) % images.length;
+    images[activeIndex].classList.add('active');
+  }
+
+  function prevImage(btn, event) {
+    event.stopPropagation();
+    event.preventDefault();
+    const container = btn.parentElement;
+    const images = container.querySelectorAll('.gallery-img');
+    let activeIndex = Array.from(images).findIndex(img => img.classList.contains('active'));
+    images[activeIndex].classList.remove('active');
+    activeIndex = (activeIndex - 1 + images.length) % images.length;
+    images[activeIndex].classList.add('active');
+  }
+</script>
 </body>
 </html>
