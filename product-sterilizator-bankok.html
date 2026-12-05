@@ -40,7 +40,10 @@
             <li><strong>Вместимость:</strong> 15–28 банок (0,5–3 л)</li>
             <li><strong>Мощность:</strong> 15 кВт</li>
           </ul>
-          <p class="product-detail-desc">Предназначены для стерилизации стеклянных банок на предприятиях пищевой промышленности.</p>
+          <button class="details-toggle-btn" onclick="toggleDetails(this)">Подробнее о товаре</button>
+          <p class="product-details-text">
+            Предназначены для стерилизации стеклянных банок на предприятиях пищевой промышленности.
+          </p>
           <a href="contacts.html" class="btn-catalog">Заказать / Узнать больше</a>
           <a href="files/kp-sterilizator-bankok.pdf" download class="btn-catalog" style="margin-left: 10px; background: transparent; color: #1a5f3a;">Скачать КП</a>
         </div>
@@ -148,5 +151,17 @@
     else if (event.key === 'ArrowLeft') lightboxPrev(event);
     else if (event.key === 'ArrowRight') lightboxNext(event);
   });
-</script></body>
+</script><script>
+  function toggleDetails(btn) {
+    const text = btn.nextElementSibling;
+    if (text.classList.contains('active')) {
+      text.classList.remove('active');
+      btn.textContent = 'Подробнее о товаре';
+    } else {
+      text.classList.add('active');
+      btn.textContent = 'Скрыть подробности';
+    }
+  }
+</script>
+</body>
 </html>
