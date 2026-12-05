@@ -30,11 +30,10 @@
     <div class="container hero-container">
       <div class="hero-content">
         <h1 class="hero-title">Оборудование для мясопереработки от производителя</h1>
-        <p class="hero-subtitle">Собственное производство в Павлово. Гарантия 12 месяцев. Доставка по РФ и СНГ.</p>
+        <p class="hero-subtitle">Гарантия от 12 месяцев. Доставка по РФ и СНГ.</p>
         <a href="catalog.html" class="btn-catalog">Смотреть каталог</a>
       </div>
       <div class="hero-image">
-        <!-- Сюда потом вставим большое фото цеха -->
         <img src="images/hero.jpg" alt="Производство оборудования" class="hero-img">
       </div>
     </div>
@@ -65,39 +64,10 @@
     </div>
   </section>
 
-  <section class="reviews-section">
+  <section class="reviews-section" style="text-align: center; padding: 40px 0;">
     <div class="container">
       <h2 class="reviews-title">Отзывы наших клиентов</h2>
-      <div class="reviews-grid">
-
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">«Заказывали автоклав для нашего цеха. Сделали быстро, качество сборки на высоте. Отдельное спасибо за консультацию по настройке».</p>
-          <div class="review-author">
-            <strong>Алексей Смирнов</strong>
-            <span>Директор мясокомбината, г. Владимир</span>
-          </div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">«Брали фаршемешалку. Оборудование работает без нареканий уже второй год. Понравилось, что производитель всегда на связи и отвечает на любые вопросы».</p>
-          <div class="review-author">
-            <strong>Ирина Ковалева</strong>
-            <span>Главный технолог, г. Нижний Новгород</span>
-          </div>
-        </div>
-
-        <div class="review-card">
-          <div class="review-stars">★★★★★</div>
-          <p class="review-text">«Долго выбирали термодымовую камеру. Остановились на этом производителе и не пожалели. Доставили в срок, помогли с установкой. Рекомендую».</p>
-          <div class="review-author">
-            <strong>Дмитрий Волков</strong>
-            <span>Владелец фермерского хозяйства, г. Павлово</span>
-          </div>
-        </div>
-
-      </div>
+      <button id="open-reviews-btn" class="btn-catalog" style="margin-top: 20px;">Читать все отзывы</button>
     </div>
   </section>
 
@@ -107,12 +77,11 @@
       <div class="about-content">
         <h2 class="about-title">Наш подход</h2>
         <p class="about-text">
-          Мы производим оборудование для мясоперерабатывающих предприятий и отвечаем за его надежность.
-          Каждый станок проходит испытания под нагрузкой перед отправкой, чтобы исключить простои на вашем производстве.
+          Мы не просто продаем станки — мы проектируем и собираем их с нуля на собственной производственной базе.
+          Каждый узел проходит проверку под нагрузкой перед отправкой, чтобы исключить сбои в вашем цеху.
         </p>
         <p class="about-text">
-          Мы понимаем, что техника должна работать годами. Поэтому мы используем качественные материалы,
-          даем гарантию на 12 месяцев и всегда на связи, если потребуется консультация или помощь.
+          Наша команда инженеров всегда на связи для консультаций по настройке и подбору оптимальной комплектации под ваши задачи.
         </p>
         <a href="catalog.html" class="btn-catalog">Смотреть каталог</a>
       </div>
@@ -143,6 +112,39 @@
       <p class="footer-copy">© 2016–2026 ТД «Пищевое оборудование»</p>
     </div>
   </footer>
+
+  <div id="reviews-modal" class="modal-overlay" style="display: none;">
+    <div class="modal-content" style="max-width: 800px; max-height: 80vh; overflow-y: auto;">
+      <span class="modal-close" id="close-reviews-modal">&times;</span>
+      <h2 style="color: #1a5f3a; margin-bottom: 20px;">Отзывы</h2>
+      <div class="review-card" style="margin-bottom: 15px; border: 1px solid #e4e7eb; border-radius: 8px;">
+        <div class="review-stars" style="color: #1a5f3a;">★★★★★</div>
+        <p class="review-text">«Заказывали автоклав для нашего цеха. Сделали быстро, качество сборки на высоте. Отдельное спасибо за консультацию по настройке».</p>
+        <div class="review-author"><strong>Алексей Смирнов</strong><span>Директор мясокомбината, г. Владимир</span></div>
+      </div>
+      <div class="review-card" style="margin-bottom: 15px; border: 1px solid #e4e7eb; border-radius: 8px;">
+        <div class="review-stars" style="color: #1a5f3a;">★★★★★</div>
+        <p class="review-text">«Брали фаршемешалку. Оборудование работает без нареканий уже второй год. Понравилось, что производитель всегда на связи».</p>
+        <div class="review-author"><strong>Ирина Ковалева</strong><span>Главный технолог, г. Нижний Новгород</span></div>
+      </div>
+      <div class="review-card" style="margin-bottom: 15px; border: 1px solid #e4e7eb; border-radius: 8px;">
+        <div class="review-stars" style="color: #1a5f3a;">★★★★★</div>
+        <p class="review-text">«Долго выбирали термодымовую камеру. Остановились на этом производителе и не пожалели. Доставили в срок, помогли с установкой».</p>
+        <div class="review-author"><strong>Дмитрий Волков</strong><span>Владелец фермерского хозяйства, г. Павлово</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const reviewsBtn = document.getElementById('open-reviews-btn');
+    const reviewsModal = document.getElementById('reviews-modal');
+    const closeReviews = document.getElementById('close-reviews-modal');
+    if(reviewsBtn) {
+      reviewsBtn.addEventListener('click', () => reviewsModal.style.display = 'flex');
+      closeReviews.addEventListener('click', () => reviewsModal.style.display = 'none');
+      window.addEventListener('click', (e) => { if(e.target === reviewsModal) reviewsModal.style.display = 'none'; });
+    }
+  </script>
 
 </body>
 </html>
