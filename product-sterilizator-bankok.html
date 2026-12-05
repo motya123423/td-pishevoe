@@ -41,7 +41,7 @@
             <li><strong>Мощность:</strong> 15 кВт</li>
           </ul>
           <button class="details-toggle-btn" onclick="toggleDetails(this)">
-            <span style="font-size: 18px; margin-right: 5px;">ℹ️</span> Подробнее о товаре
+            <span class="info-icon">i</span> Подробнее о товаре
           </button>
           <p class="product-details-text">
             Предназначены для стерилизации стеклянных банок на предприятиях пищевой промышленности.
@@ -160,10 +160,10 @@
     const text = btn.nextElementSibling;
     if (text.classList.contains('active')) {
       text.classList.remove('active');
-      btn.innerHTML = '<span style="font-size: 18px; margin-right: 5px;">ℹ️</span> Подробнее о товаре';
+      btn.innerHTML = '<span class="info-icon">i</span> Подробнее о товаре';
     } else {
       text.classList.add('active');
-      btn.innerHTML = '<span style="font-size: 18px; margin-right: 5px;">ℹ️</span> Скрыть подробности';
+      btn.innerHTML = '<span class="info-icon">i</span> Скрыть подробности';
     }
   }
 </script>
