@@ -28,7 +28,7 @@
       <a href="catalog.html" class="back-link">← Назад в каталог</a>
       <div class="product-detail">
         <div class="product-detail-img gallery-container">
-          <img src="images/farshemeshalka-1.jpg" alt="Фаршемешалка" class="gallery-img active">
+          <img src="images/farshemeshalka-1.jpg" alt="Фаршемешалка" class="gallery-img active" onclick="openLightbox(this)">
         </div>
         <div class="product-detail-info">
           <h1 class="page-title">Фаршемешалки марки ФШЛ</h1>
@@ -67,6 +67,13 @@
     </div>
   </footer>
 
+  <div class="lightbox-overlay" onclick="closeLightbox(event)">
+    <span class="lightbox-close" onclick="closeLightbox(event)">&times;</span>
+    <button class="lightbox-prev" onclick="lightboxPrev(event)">&#10094;</button>
+    <img class="lightbox-img" src="" alt="" onclick="event.stopPropagation()">
+    <button class="lightbox-next" onclick="lightboxNext(event)">&#10095;</button>
+  </div>
+
 <script>
   function nextImage(btn, event) {
     event.stopPropagation();
@@ -89,6 +96,56 @@
     activeIndex = (activeIndex - 1 + images.length) % images.length;
     images[activeIndex].classList.add('active');
   }
+
+  let lightboxImages = [];
+  let lightboxIndex = 0;
+
+  function openLightbox(img) {
+    const container = img.closest('.gallery-container');
+    lightboxImages = Array.from(container.querySelectorAll('.gallery-img'));
+    lightboxIndex = lightboxImages.indexOf(img);
+    if (lightboxIndex < 0) lightboxIndex = 0;
+    showLightboxImage();
+    document.querySelector('.lightbox-overlay').classList.add('active');
+  }
+
+  function showLightboxImage() {
+    const lbImg = document.querySelector('.lightbox-img');
+    const current = lightboxImages[lightboxIndex];
+    lbImg.src = current.src;
+    lbImg.alt = current.alt;
+    lightboxImages.forEach(function (image) { image.classList.remove('active'); });
+    current.classList.add('active');
+  }
+
+  function closeLightbox(event) {
+    if (event) event.stopPropagation();
+    document.querySelector('.lightbox-overlay').classList.remove('active');
+  }
+
+  function lightboxPrev(event) {
+    event.stopPropagation();
+    event.preventDefault();
+    if (!lightboxImages.length) return;
+    lightboxIndex = (lightboxIndex - 1 + lightboxImages.length) % lightboxImages.length;
+    showLightboxImage();
+  }
+
+  function lightboxNext(event) {
+    event.stopPropagation();
+    event.preventDefault();
+    if (!lightboxImages.length) return;
+    lightboxIndex = (lightboxIndex + 1) % lightboxImages.length;
+    showLightboxImage();
+  }
+
+  document.addEventListener('keydown', function (event) {
+    const overlay = document.querySelector('.lightbox-overlay');
+    if (!overlay || !overlay.classList.contains('active')) return;
+    if (event.key === 'Escape') closeLightbox();
+    else if (event.key === 'ArrowLeft') lightboxPrev(event);
+    else if (event.key === 'ArrowRight') lightboxNext(event);
+  });
 </script>
 </body>
 </html>
