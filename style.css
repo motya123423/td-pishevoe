@@ -168,9 +168,9 @@ a { color: inherit; text-decoration: none; }
 .btn-catalog {
   display: inline-block;
   padding: 15px 45px;
-  background: #1a5f3a;
+  background: #2e7d32;
   color: #ffffff;
-  border: 3px solid #1a5f3a;
+  border: 3px solid #2e7d32;
   border-radius: 50px;
   font-weight: 700;
   text-transform: uppercase;
@@ -180,9 +180,9 @@ a { color: inherit; text-decoration: none; }
 }
 
 .btn-catalog:hover {
-  background: #1a5f3a;
+  background: #2e7d32;
   color: #ffffff;
-  border-color: #1a5f3a;
+  border-color: #2e7d32;
 }
 
 .about-image {
@@ -1357,7 +1357,7 @@ a { color: inherit; text-decoration: none; }
   display: flex;
   align-items: center;
   background: #f1f5f9;
-  color: #1a5f3a;
+  color: #2e7d32;
   border: 1px solid #cbd5e1;
   padding: 10px 20px;
   border-radius: 8px;
@@ -1392,8 +1392,8 @@ a { color: inherit; text-decoration: none; }
   display: inline-block;
   padding: 14px 40px;
   background: transparent;
-  color: #1a5f3a;
-  border: 3px solid #1a5f3a;
+  color: #2e7d32;
+  border: 3px solid #2e7d32;
   border-radius: 50px;
   font-weight: 700;
   text-transform: uppercase;
@@ -1403,7 +1403,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 .btn-kp:hover {
-  background: #1a5f3a;
+  background: #2e7d32;
   color: #ffffff;
 }
 
@@ -1413,9 +1413,9 @@ a { color: inherit; text-decoration: none; }
   justify-content: center;
   width: 22px;
   height: 22px;
-  border: 2px solid #1a5f3a;
+  border: 2px solid #2e7d32;
   border-radius: 50%;
-  color: #1a5f3a;
+  color: #2e7d32;
   font-weight: bold;
   font-size: 14px;
   margin-right: 8px;
@@ -1437,7 +1437,7 @@ a { color: inherit; text-decoration: none; }
 }
 
 /* Задача 3: свайп-галерея (галереи используются на всех экранах) */
-.swiper-container { overflow: hidden; }
+.swiper-container { position: relative; overflow: hidden; }
 .swiper-container .swiper-wrapper,
 .swiper-container .swiper-slide { height: 100%; }
 .swiper-slide img { width: 100%; height: 100%; object-fit: cover; }
@@ -1474,7 +1474,7 @@ a { color: inherit; text-decoration: none; }
     font-size: 16px;
     gap: 8px;
   }
-  .btn-call-mobile { background: #1a5f3a; color: #ffffff; }
+  .btn-call-mobile { background: #2e7d32; color: #ffffff; }
   .btn-wa-mobile { background: #25D366; color: #ffffff; }
   body { padding-bottom: 70px !important; }
   /* На страницах товаров снизу ещё и липкая панель с ценой */
@@ -1515,7 +1515,7 @@ a { color: inherit; text-decoration: none; }
   }
   .sticky-product-bar .price { font-weight: 700; color: #1a5f3a; font-size: 16px; }
   .sticky-product-bar .btn-buy {
-    background: #1a5f3a;
+    background: #2e7d32;
     color: #fff;
     border: none;
     padding: 10px 20px;

@@ -18,6 +18,7 @@
       </a>
       <button class="burger-menu" id="burger-btn">☰</button>
       <nav class="main-nav">
+        <a href="index.html">Главная</a>
         <a href="catalog.html" class="active">Каталог</a>
         <a href="contacts.html">Контакты</a>
         <a href="about.html">О компании</a>
@@ -185,7 +186,23 @@
     if (typeof Swiper !== 'undefined') {
       document.querySelectorAll('.swiper-container').forEach(function (el) {
         var slides = el.querySelectorAll('.swiper-slide').length;
-        new Swiper(el, { loop: slides > 1, spaceBetween: 0 });
+        var swiper = new Swiper(el, { loop: slides > 1, spaceBetween: 0 });
+        if (slides > 1) {
+          var prev = document.createElement('button');
+          prev.type = 'button';
+          prev.className = 'gallery-prev';
+          prev.setAttribute('aria-label', 'Предыдущее фото');
+          prev.innerHTML = '&#10094;';
+          var next = document.createElement('button');
+          next.type = 'button';
+          next.className = 'gallery-next';
+          next.setAttribute('aria-label', 'Следующее фото');
+          next.innerHTML = '&#10095;';
+          prev.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); swiper.slidePrev(); });
+          next.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); swiper.slideNext(); });
+          el.appendChild(prev);
+          el.appendChild(next);
+        }
       });
     }
   </script>
